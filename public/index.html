@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090d">
+    <meta name="description" content="Enter the Chaos Auction arena. Bid smart, bluff hard and outplay your friends in a real-time multiplayer auction battle.">
+    <title>Chaos Auction | Bid. Bluff. Betray.</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">CHAOS<span>AUCTION</span></div>
+        <div class="status">● LIVE GAME ARENA</div>
+    </header>
+
+    <main class="container">
+
+        <!-- LANDING PAGE -->
+        <section class="hero">
+            <p class="tagline">THE ULTIMATE AUCTION BATTLEFIELD</p>
+            <h1>CHAOS<br><span>AUCTION</span></h1>
+            <p class="subtitle">Bid smart. Bluff hard. Betray everyone.</p>
+
+            <div class="features">
+                <span>⚡ REAL-TIME</span>
+                <span>🎮 MULTIPLAYER</span>
+                <span>🪙 VIRTUAL COINS</span>
+            </div>
+
+            <div class="hero-showcase" aria-label="Auction game preview">
+                <div class="showcase-top">
+                    <span><i></i> LIVE AUCTION PREVIEW</span>
+                    <span class="round-pill">ROUND 01 / 05</span>
+                </div>
+                <div class="showcase-item">
+                    <div class="item-art">⌁</div>
+                    <div class="item-copy">
+                        <small>ITEM ON THE BLOCK</small>
+                        <h3>THE MYSTERY DROP</h3>
+                        <p>One item. Eight rivals. Only one winner.</p>
+                    </div>
+                    <div class="item-value"><small>MARKET VALUE</small><strong>1,200 <b>¢</b></strong></div>
+                </div>
+                <div class="showcase-bottom">
+                    <div><small>HIGHEST BID</small><strong>850 <b>¢</b></strong></div>
+                    <div class="mini-timer"><span>00:15</span><small>TIME LEFT</small></div>
+                    <div class="showcase-live"><i></i> BIDDING LIVE</div>
+                </div>
+                <div class="showcase-slogan"><span>BID.</span> <span>BLUFF.</span> <b>BETRAY.</b></div>
+            </div>
+        </section>
+
+        <!-- GAME ENTRY -->
+        <section class="game-box">
+
+            <h2>ENTER THE ARENA</h2>
+            <p class="description">Choose your battlefield and start playing.</p>
+
+            <label for="playerName">PLAYER NAME</label>
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+                maxlength="15"
+            >
+
+            <button id="createBtn" class="create-btn">
+                CREATE NEW ROOM →
+            </button>
+
+            <div class="divider">
+                <span>OR JOIN EXISTING ROOM</span>
+            </div>
+
+            <input
+                type="text"
+                id="roomCode"
+                placeholder="Enter 6-digit room code"
+                maxlength="6"
+            >
+
+            <button id="joinBtn" class="join-btn">
+                JOIN ROOM
+            </button>
+
+            <p id="message"></p>
+
+            <!-- AUCTION LOBBY -->
+            <section id="lobby" class="lobby" hidden>
+
+                <div class="lobby-header">
+                    <p class="auction-label">MULTIPLAYER ARENA</p>
+                    <h2>AUCTION LOBBY</h2>
+                    <p>Gather your players. Prepare for chaos.</p>
+                </div>
+
+                <div class="room-code-box">
+                    <p>YOUR ROOM CODE</p>
+
+                    <div class="room-code-content">
+                        <h1 id="displayCode">------</h1>
+                        <button id="copyCodeBtn" class="copy-btn">
+                            COPY
+                        </button>
+                    </div>
+
+                    <p class="room-hint">
+                        Share this code with your friends.
+                    </p>
+                </div>
+
+                <div class="players-section">
+                    <div class="players-heading">
+                        <h3>PLAYERS IN ROOM</h3>
+                        <span id="playerCount">0/8 PLAYERS</span>
+                    </div>
+
+                    <div id="playerList"></div>
+                </div>
+
+                <div class="waiting-status">
+                    <span class="live-dot"></span>
+                    Waiting for players to join...
+                </div>
+
+                <button
+                    id="startAuctionBtn"
+                    class="create-btn"
+                    hidden
+                >
+                    START AUCTION →
+                </button>
+
+                <p class="lobby-footer">
+                    MINIMUM 2 PLAYERS REQUIRED
+                </p>
+
+            </section>
+        </section>
+
+        <!-- LIVE AUCTION -->
+        <section id="auction" class="auction" hidden>
+
+            <p class="auction-label">LIVE AUCTION ARENA</p>
+
+            <!-- ROUND COUNTER -->
+            <div class="round-info">
+                <span>AUCTION ROUND</span>
+                <h3 id="roundNumber">1 / 5</h3>
+            </div>
+
+            <!-- MARKET EVENT -->
+            <div class="market-event" id="marketEvent" hidden>
+                <p>⚡ MARKET EVENT</p>
+                <h3 id="eventName">BOOM</h3>
+                <span id="eventDescription">
+                    Market conditions have changed!
+                </span>
+            </div>
+
+            <!-- AUCTION ITEM -->
+            <div class="auction-item-box">
+                <p class="auction-label">CURRENT ITEM</p>
+                <h2 id="auctionItem">Golden Gaming Laptop</h2>
+
+                <!-- ITEM VALUE ESTIMATE -->
+                <div class="item-estimate">
+                    <p>YOUR ITEM VALUE ESTIMATE</p>
+                    <h3 id="itemEstimate">---</h3>
+                    <span id="estimateWarning"></span>
+                </div>
+            </div>
+
+            <!-- TIMER -->
+            <div class="timer">
+                <span id="timer">15</span>
+                <small>SECONDS LEFT</small>
+            </div>
+
+            <!-- CURRENT BID -->
+            <div class="bid-info">
+                <p>CURRENT HIGHEST BID</p>
+                <h1 id="currentBid">0</h1>
+                <p id="highestBidder">
+                    Waiting for first bid...
+                </p>
+            </div>
+
+            <!-- BID BUTTON -->
+            <button id="bidBtn" class="create-btn">
+                BID 100 COINS
+            </button>
+
+            <p id="bidMessage"></p>
+
+            <!-- CHAOS CARDS -->
+            <div class="chaos-section">
+
+                <div class="chaos-heading">
+                    <h3>⚡ CHAOS CARDS</h3>
+                    <p>Use your power. Change the game.</p>
+                </div>
+
+                <div class="chaos-cards">
+
+                    <div class="chaos-card bluff-card">
+                        <span class="card-icon">🎭</span>
+                        <h4>BLUFF</h4>
+                        <p>Mislead opponents about an item's value.</p>
+                        <button id="bluffBtn" class="card-btn" disabled>
+                            USE CARD
+                        </button>
+                    </div>
+
+                    <div class="chaos-card freeze-card">
+                        <span class="card-icon">❄️</span>
+                        <h4>FREEZE</h4>
+                        <p>Temporarily block an opponent's bidding.</p>
+                        <button id="freezeBtn" class="card-btn" disabled>
+                            USE CARD
+                        </button>
+                    </div>
+
+                    <div class="chaos-card steal-card">
+                        <span class="card-icon">💰</span>
+                        <h4>STEAL</h4>
+                        <p>Steal a small amount of coins.</p>
+                        <button id="stealBtn" class="card-btn" disabled>
+                            USE CARD
+                        </button>
+                    </div>
+
+                    <div class="chaos-card double-card">
+                        <span class="card-icon">⚔️</span>
+                        <h4>DOUBLE DOWN</h4>
+                        <p>Double the score of a qualifying item.</p>
+                        <button id="doubleBtn" class="card-btn" disabled>
+                            USE CARD
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- OPPONENT SELECTION -->
+                <div class="target-selection">
+                    <label for="cardTarget">SELECT OPPONENT</label>
+
+                    <select id="cardTarget">
+                        <option value="">Choose a player</option>
+                    </select>
+                </div>
+
+                <p id="cardMessage"></p>
+            </div>
+
+            <!-- AUCTION RESULT -->
+            <div id="auctionResult" hidden></div>
+
+        </section>
+
+        <!-- FINAL LEADERBOARD -->
+        <section id="leaderboardSection" hidden>
+            <div class="leaderboard-header">
+                <p class="auction-label">GAME COMPLETED</p>
+                <h2>🏆 FINAL LEADERBOARD</h2>
+                <p>The battle is over. Here are the results!</p>
+            </div>
+
+            <div id="winnerDisplay"></div>
+            <div id="leaderboardList"></div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>ONE LINK. ONE MINUTE. ENDLESS CHAOS.</p>
+            <p>Built by Team Merge Conflict</p>
+        </footer>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
